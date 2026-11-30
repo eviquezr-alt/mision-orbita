@@ -73,10 +73,14 @@ MARGEN_MINIMO = 10                 # margen de combustible para no mostrar adver
 # Se usa función para mostrar los destinos disponibles; no recibe nada y no devuelve nada.
 def mostrar_destinos():
     print("Destinos disponibles:")
-    # Se usa ciclo for para recorrer DESTINOS; en cada vuelta destino es una fila (nombre, dias).
-    for destino in DESTINOS: # destino es una variable local de recorrido: en cada vuelta del for guarda una fila de la matriz DESTINOS."
-        # Se usa DES_NOMBRE para sacar solo el nombre de la fila (columna 0).
-        print(destino[DES_NOMBRE])# Corchetes dame lo que esta en la posicion X
+    # Se usa ciclo for para recorrer DESTINOS, en cada vuelta destino es una fila (nombre, dias).
+    # destino es una variable local de recorrido: en cada vuelta del for guarda una fila de la matriz DESTINOS.
+    for destino in DESTINOS:
+        # Se usa DES_NOMBRE para sacar el nombre de la fila (columna 0)
+        # y DES_DIAS para sacar los días de viaje (columna 1).
+        # Corchetes: "dame lo que está en la posición X" de la fila.
+        print(destino[DES_NOMBRE], destino[DES_DIAS], "Dias")
 
-# Se usa llamada temporal para probar la función; se borra después.
+
+# Se usa llamada temporal para probar la función, se borra después. Muetra todo lo de mostrar_destinos
 mostrar_destinos()
