@@ -26,13 +26,31 @@ RECURSOS_VITALES = ("oxígeno", "energía", "provisiones")
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
               "No autorizada", "No planificada")
 
-# Columnas de DESTINOS: (nombre, dias)
-DES_NOMBRE = 0 
+# Columnas de DESTINOS: (nombre, dias); se usan para leer DESTINOS
+DES_NOMBRE = 0
 DES_DIAS = 1
 
-# Columnas de ACTIVIDADES: (nombre, combustible, energía, provisiones, puntos)
+# Columnas de ACTIVIDADES: (nombre, combustible, energía, provisiones, puntos); se usan para leer ACTIVIDADES
 ACT_NOMBRE = 0
 ACT_COMBUSTIBLE = 1
 ACT_ENERGIA = 2
 ACT_PROVISIONES = 3
 ACT_PUNTOS = 4
+
+# Posición de cada recurso en las listas recursos, requeridos y consumo; se usan para leer los recursos
+COMBUSTIBLE = 0
+OXIGENO = 1
+ENERGIA = 2
+PROVISIONES = 3
+
+# Columnas de la matriz bitacora: [numero, actividad, puntos]; se usan para leer la bitácora
+BIT_NUMERO = 0
+BIT_ACTIVIDAD = 1
+BIT_PUNTOS = 2
+
+# Columnas de la matriz historial: [numero, nombre, destino, resultado, puntos]; se usan para leer el historial
+MIS_NUMERO = 0
+MIS_NOMBRE = 1
+MIS_DESTINO = 2
+MIS_RESULTADO = 3
+MIS_PUNTOS = 4
