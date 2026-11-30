@@ -54,3 +54,17 @@ MIS_NOMBRE = 1
 MIS_DESTINO = 2
 MIS_RESULTADO = 3
 MIS_PUNTOS = 4
+
+
+# Constantes de las fórmulas: valores fijos de consumo, reservas y margen.
+# Están en mayúscula porque no cambian y así se evitan los números mágicos.
+COMBUSTIBLE_POR_DIA = 8            # combustible que gasta la nave por día
+RESERVA_COMBUSTIBLE = 10           # combustible extra de seguridad
+OXIGENO_POR_TRIPULANTE = 2         # oxígeno por tripulante por día
+RESERVA_OXIGENO = 5                # oxígeno de emergencia
+TRAYECTOS_IDA_REGRESO = 2          # se calcula ida y regreso
+ENERGIA_POR_DIA = 5                # energía que gasta la nave por día
+ENERGIA_PARA_EXPLORACION = 10      # energía extra para explorar
+PROVISIONES_POR_TRIPULANTE = 1     # provisiones por tripulante por día
+RESERVA_PROVISIONES = 3            # provisiones adicionales
+MARGEN_MINIMO = 10                 # margen de combustible para no mostrar advertencia
