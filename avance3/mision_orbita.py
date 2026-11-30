@@ -6,10 +6,9 @@
 # Descripción: Sistema integrado Misión Órbita.
 # ============================================================
 
-# Matriz fija (tupla de tuplas): cada fila es un destino con (nombre, dias)(FILA, COLUMNA)
+# Matriz fija (tupla de tuplas): cada fila es un destino con (nombre, dias) (FILA, COLUMNA)
 # Es tupla para que los destinos no cambien durante el programa.
 DESTINOS = (("Luna", 3), ("Marte", 5), ("Europa", 7))
-
 
 # Matriz fija (tupla de tuplas) con las actividades de exploración.
 # Cada actividad: (nombre, combustible, energía, provisiones, puntos)
@@ -18,7 +17,7 @@ ACTIVIDADES = (("Analizar terreno", 0, 8, 0, 10),
                ("Realizar observación", 0, 5, 0, 8),
                ("Sobrevolar la zona", 15, 3, 0, 25))
 
-# Se usa tupla simple para medir el combustible, oxigeno, energia y provisiones 
+# Se usa tupla simple para medir el combustible, oxigeno, energia y provisiones
 RECURSOS = ("combustible", "oxígeno", "energía", "provisiones")
 # Se usa tupla simple para medir el oxigeno, energia y provisiones
 RECURSOS_VITALES = ("oxígeno", "energía", "provisiones")
@@ -26,35 +25,34 @@ RECURSOS_VITALES = ("oxígeno", "energía", "provisiones")
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
               "No autorizada", "No planificada")
 
-# Columnas de DESTINOS: (nombre, dias); se usan para leer DESTINOS
+# Columnas de DESTINOS: (nombre, dias). Se usan para leer DESTINOS
 DES_NOMBRE = 0
 DES_DIAS = 1
 
-# Columnas de ACTIVIDADES: (nombre, combustible, energía, provisiones, puntos); se usan para leer ACTIVIDADES
+# Columnas de ACTIVIDADES: (nombre, combustible, energía, provisiones, puntos). Se usan para leer ACTIVIDADES
 ACT_NOMBRE = 0
 ACT_COMBUSTIBLE = 1
 ACT_ENERGIA = 2
 ACT_PROVISIONES = 3
 ACT_PUNTOS = 4
 
-# Posición de cada recurso en las listas recursos, requeridos y consumo; se usan para leer los recursos
+# Posición de cada recurso en las listas recursos, requeridos y consumo. Se usan para leer los recursos
 COMBUSTIBLE = 0
 OXIGENO = 1
 ENERGIA = 2
 PROVISIONES = 3
 
-# Columnas de la matriz bitacora: [numero, actividad, puntos]; se usan para leer la bitácora
+# Columnas de la matriz bitacora: [numero, actividad, puntos]. Se usan para leer la bitácora
 BIT_NUMERO = 0
 BIT_ACTIVIDAD = 1
 BIT_PUNTOS = 2
 
-# Columnas de la matriz historial: [numero, nombre, destino, resultado, puntos]; se usan para leer el historial
+# Columnas de la matriz historial: [numero, nombre, destino, resultado, puntos]. Se usan para leer el historial
 MIS_NUMERO = 0
 MIS_NOMBRE = 1
 MIS_DESTINO = 2
 MIS_RESULTADO = 3
 MIS_PUNTOS = 4
-
 
 # Constantes de las fórmulas: valores fijos de consumo, reservas y margen.
 # Están en mayúscula porque no cambian y así se evitan los números mágicos.
@@ -70,17 +68,38 @@ RESERVA_PROVISIONES = 3            # provisiones adicionales
 MARGEN_MINIMO = 10                 # margen de combustible para no mostrar advertencia
 
 
-# Se usa función para mostrar los destinos disponibles; no recibe nada y no devuelve nada.
+# Se usa función para mostrar los destinos disponibles. No recibe nada y no devuelve nada.
 def mostrar_destinos():
     print("Destinos disponibles:")
-    # Se usa ciclo for para recorrer DESTINOS, en cada vuelta destino es una fila (nombre, dias).
+    # Se usa contador para numerar las opciones del menú. Empieza en 1 porque el usuario cuenta desde 1.
+    numero_opcion = 1
+    # Se usa ciclo for para recorrer DESTINOS. En cada vuelta destino es una fila (nombre, dias).
     # destino es una variable local de recorrido: en cada vuelta del for guarda una fila de la matriz DESTINOS.
     for destino in DESTINOS:
         # Se usa DES_NOMBRE para sacar el nombre de la fila (columna 0)
         # y DES_DIAS para sacar los días de viaje (columna 1).
         # Corchetes: "dame lo que está en la posición X" de la fila.
-        print(destino[DES_NOMBRE], destino[DES_DIAS], "Dias")
+        # Se usa + para pegar textos sin espacios y str() para convertir los números en texto.
+        print(str(numero_opcion) + ". " + destino[DES_NOMBRE] + " (" + str(destino[DES_DIAS]) + " días)")
+        # Se suma 1 al contador para el siguiente destino.
+        numero_opcion = numero_opcion + 1
 
 
-# Se usa llamada temporal para probar la función, se borra después. Muetra todo lo de mostrar_destinos
+# Se usa función para pedir la cantidad disponible de cada recurso. Devuelve la lista recursos.
+def leer_recursos():
+    # Se usa lista vacía (la bolsa) para guardar las cantidades en el orden de RECURSOS.
+    recursos = []
+    # Se usa ciclo for para recorrer RECURSOS. En cada vuelta nombre_recurso es un texto como "oxígeno".
+    for nombre_recurso in RECURSOS:
+        # Se usa input para preguntar e int para convertir la respuesta en número.
+        cantidad = int(input("Cantidad disponible de " + nombre_recurso + ": "))
+        # Se usa append para meter la cantidad al final de la bolsa.
+        recursos.append(cantidad)
+    # Se devuelve la bolsa llena. El return va fuera del for para que pregunte los 4 recursos.
+    return recursos
+
+
+# Aquí se presionan los botones para probar. Después las va a llamar ejecutar_mision y se borran.
 mostrar_destinos()
+print(leer_recursos())
+   
