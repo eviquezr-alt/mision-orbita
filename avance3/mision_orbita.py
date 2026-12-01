@@ -235,16 +235,60 @@ def contar_actividad(bitacora, nombre_actividad):
             cantidad = cantidad + 1
     return cantidad
 
+def calcular_puntos(bitacora):
+    total = 0
+    for fila in bitacora:
+        total = total + fila[BIT_PUNTOS]
+    return total
+
+# Se usa función para mostrar el informe al terminar la exploración. No devuelve nada.
+def mostrar_resumen_exploracion(bitacora, recursos):
+    print("Actividades realizadas:", len(bitacora))
+    print("Muestras recolectadas:", contar_actividad(bitacora, "Recolectar muestra"))
+    print("Puntos científicos:", calcular_puntos(bitacora))
+    mostrar_recursos(recursos)
+
+# El usuario cuenta desde 1 y Python desde 0. Esta constante hace ese ajuste.
+AJUSTE_POSICION = 1
+# Se usa función para la exploración en el destino. Recibe los recursos y devuelve la bitácora.
+def explorar(recursos):
+    bitacora = []
+    opcion_finalizar = len(ACTIVIDADES) + AJUSTE_POSICION
+    seguir_explorando = True
+    while seguir_explorando:
+        mostrar_menu_actividades()
+        opcion = int(input("Seleccione una actividad: "))
+        if opcion >= AJUSTE_POSICION and opcion < opcion_finalizar:
+            print("Parte 2: aquí se hace la actividad")
+        elif opcion == opcion_finalizar:
+            print("Exploración finalizada por la tripulación.")
+            seguir_explorando = False
+        else:
+            print("Opción no válida.")
+    return bitacora
 
 
 
 
-# Aquí se presionan los botones para probar.
-mostrar_destinos()
-print(leer_recursos())
-print(calcular_requeridos(3,2))
-print(calcular_consumo_diario(2)) 
-print(viajar_al_destino([70, 30, 45, 16], 3, 2))
-mostrar_recursos([46, 18, 30, 10]) 
-mostrar_menu_actividades()
-print(contar_actividad([[1, "Recolectar muestra", 20], [2, "Analizar terreno", 10], [3, "Recolectar muestra", 20]], "Recolectar muestra"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
