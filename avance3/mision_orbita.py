@@ -171,11 +171,62 @@ def autorizar_lanzamiento(disponibles, requeridos):
     return autorizada
 
 
+# Componente B: Viaje de ida
+
+# Se usa función para calcular lo que gasta la nave en un solo día de viaje.
+# Recibe la cantidad de tripulantes y devuelve la lista consumo en el orden de RECURSOS.
+def calcular_consumo_diario(tripulantes):
+    # Se usa lista vacía (la bolsa) para guardar el consumo de un día.
+    consumo = []
+    # El combustible y la energía son iguales sin importar cuántos viajan.
+    # El oxígeno y las provisiones se multiplican por tripulantes porque cada persona respira y come.
+    consumo.append(COMBUSTIBLE_POR_DIA)                        # posición 0: combustible
+    consumo.append(OXIGENO_POR_TRIPULANTE * tripulantes)       # posición 1: oxígeno
+    consumo.append(ENERGIA_POR_DIA)                            # posición 2: energía
+    consumo.append(PROVISIONES_POR_TRIPULANTE * tripulantes)   # posición 3: provisiones
+    # Se devuelve la bolsa llena. Es el único return y va al final.
+    return consumo
+
+# Se usa función para hacer el viaje de ida por descuento directo.
+# Recibe los recursos (lo que hay), los días de viaje y los tripulantes.
+# Devuelve la lista recursos con lo que queda al llegar.
+def viajar_al_destino(recursos, dias_viaje, tripulantes):
+    # Se llama a calcular_consumo_diario para saber lo que se gasta en un día.
+    consumo = calcular_consumo_diario(tripulantes)
+    # Se usa for con range para pasar por los 4 recursos (posiciones 0, 1, 2, 3).
+    for i in range(len(RECURSOS)):
+        # A cada recurso se le resta el gasto de un día por los días del viaje.
+        # Ejemplo combustible: 70 - 8 * 3 = 46
+        recursos[i] = recursos[i] - consumo[i] * dias_viaje
+    # Se devuelve la lista actualizada. El return va fuera del for para restar los 4.
+    return recursos
 
 
+# Se usa función para mostrar cuánto queda de cada recurso. No devuelve nada, solo muestra.
+def mostrar_recursos(recursos):
+    print("Recursos restantes:")
+    # Se usa for con range para pasar por los 4 recursos.
+    for i in range(len(RECURSOS)):
+        # El nombre sale de la tupla RECURSOS con mayúscula y la cantidad de la lista recursos.
+        # Ejemplo: - Combustible: 46 unidades
+        print("- " + RECURSOS[i].capitalize() + ":", recursos[i], "unidades")
 
 
+# Componente C: Exploración con bitácora
 
+# Se usa función para mostrar el menú de actividades. No recibe nada y no devuelve nada.
+def mostrar_menu_actividades():
+    # Se usa contador para numerar las opciones. Empieza en 1 porque el usuario cuenta desde 1.
+    numero_opcion = 1
+    # Se usa for para recorrer la matriz ACTIVIDADES. En cada vuelta actividad es una fila.
+    for actividad in ACTIVIDADES:
+        # Se usa ACT_NOMBRE para sacar solo el nombre de la fila. Ejemplo: 1. Analizar terreno
+        print(str(numero_opcion) + ". " + actividad[ACT_NOMBRE])
+        # Se suma 1 al contador para la siguiente actividad.
+        numero_opcion = numero_opcion + 1
+    # Al salir del for el contador ya vale 5 (cantidad de actividades + 1).
+    # Así se muestra la opción de terminar sin usar un número mágico.
+    print(str(numero_opcion) + ". Finalizar exploración")
 
 
 
@@ -185,3 +236,7 @@ def autorizar_lanzamiento(disponibles, requeridos):
 mostrar_destinos()
 print(leer_recursos())
 print(calcular_requeridos(3,2))
+print(calcular_consumo_diario(2)) 
+print(viajar_al_destino([70, 30, 45, 16], 3, 2))
+mostrar_recursos([46, 18, 30, 10]) 
+mostrar_menu_actividades()
