@@ -516,3 +516,17 @@ RES_VARADA = 2
 RES_NO_AUTORIZADA = 3
 RES_NO_PLANIFICADA = 4
 
+# Componente E: Reporte final ordenado
+
+# Qué hace: devuelve los puntos de una fila de la bitácora.
+# Parámetro: fila (una fila [numero, actividad, puntos] que le pasa sorted()).
+
+def obtener_puntos_actividad(fila):
+    return fila[BIT_PUNTOS]
+
+
+def ordenar_bitacora(bitacora):
+    return sorted(bitacora, key=obtener_puntos_actividad, reverse=True) 
+
+
+print(ordenar_bitacora([[1, "Analizar terreno", 10], [2, "Recolectar muestra", 20]]))
