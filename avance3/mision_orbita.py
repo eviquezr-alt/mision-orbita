@@ -139,15 +139,36 @@ def mostrar_resumen(nombre_mision, nombre_destino, dias_viaje, tripulantes, disp
         print(RECURSOS[i].capitalize() + ":", "disponible", disponibles[i], "| requerido", requeridos[i])
 
     # Se calcula cuánto combustible sobra: lo que hay menos lo que se necesita.
+    # disponibles[COMBUSTIBLE] es el combustible que HAY (viene de leer_recursos).
+    # requeridos[COMBUSTIBLE] es el combustible que SE NECESITA (viene de calcular_requeridos).
+    # Ejemplo: 60 - 58 = 2, entonces margen vale 2.
     margen = disponibles[COMBUSTIBLE] - requeridos[COMBUSTIBLE]
+    # Se muestra cuánto sobra. Ejemplo: Margen adicional de combustible: 2 unidades
     print("Margen adicional de combustible:", margen, "unidades")
+    # Se usa if para decidir: si sobra menos que MARGEN_MINIMO (10), se avisa.
+    # Es como la luz de la gasolina del carro: solo se enciende si queda poquito.
     if margen < MARGEN_MINIMO:
+        # Solo se muestra si la condición se cumple. Con margen 12 no sale, con margen 2 sí.
         print("Advertencia: el margen adicional de combustible es bajo.")
-        
-     
-  
 
-  
+
+# Se usa función para decidir si la nave puede despegar.
+# Recibe lo que hay (disponibles, viene de leer_recursos) y lo que se necesita
+# (requeridos, viene de calcular_requeridos). Devuelve True si puede despegar o False si no.
+def autorizar_lanzamiento(disponibles, requeridos):
+    # Se usa variable de control que empieza en True: se cree que sí puede despegar
+    # hasta encontrar un recurso que no alcance. Es como el guarda del aeropuerto
+    # que deja pasar mientras todos los papeles estén bien.
+    autorizada = True
+    # Se usa for con range para revisar los 4 recursos uno por uno (posiciones 0, 1, 2, 3).
+    for i in range(len(RECURSOS)):
+        # Se pregunta si lo que hay es menos que lo que se necesita de ese recurso.
+        # Ejemplo: oxígeno 28 < 29, entonces no alcanza.
+        if disponibles[i] < requeridos[i]:
+            # Si un solo recurso no alcanza, la nave ya no puede despegar.
+            autorizada = False
+    # Se devuelve la respuesta. El return va fuera del for para revisar primero los 4 recursos.
+    return autorizada
 
 
 
