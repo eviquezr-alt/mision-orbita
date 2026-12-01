@@ -141,6 +141,8 @@ def mostrar_resumen(nombre_mision, nombre_destino, dias_viaje, tripulantes, disp
     # Se calcula cuánto combustible sobra: lo que hay menos lo que se necesita.
     margen = disponibles[COMBUSTIBLE] - requeridos[COMBUSTIBLE]
     print("Margen adicional de combustible:", margen, "unidades")
+    if margen < MARGEN_MINIMO:
+        print("Advertencia: el margen adicional de combustible es bajo.")
         
      
   
