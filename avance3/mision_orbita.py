@@ -228,6 +228,13 @@ def mostrar_menu_actividades():
     # Así se muestra la opción de terminar sin usar un número mágico.
     print(str(numero_opcion) + ". Finalizar exploración")
 
+def contar_actividad(bitacora, nombre_actividad):
+    cantidad = 0
+    for fila in bitacora:
+        if fila[BIT_ACTIVIDAD] == nombre_actividad:
+            cantidad = cantidad + 1
+    return cantidad
+
 
 
 
@@ -240,3 +247,4 @@ print(calcular_consumo_diario(2))
 print(viajar_al_destino([70, 30, 45, 16], 3, 2))
 mostrar_recursos([46, 18, 30, 10]) 
 mostrar_menu_actividades()
+print(contar_actividad([[1, "Recolectar muestra", 20], [2, "Analizar terreno", 10], [3, "Recolectar muestra", 20]], "Recolectar muestra"))
