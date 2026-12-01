@@ -87,7 +87,7 @@ def mostrar_destinos():
 
 # Se usa función para pedir la cantidad disponible de cada recurso. Devuelve la lista recursos.
 def leer_recursos():
-    # Se usa lista vacía (la bolsa) para guardar las cantidades en el orden de RECURSOS.
+    # Se usa lista vacía (la bolsa con corchetes) para guardar las cantidades en el orden de RECURSOS.
     recursos = []
     # Se usa ciclo for para recorrer RECURSOS. En cada vuelta nombre_recurso es un texto como "oxígeno".
     for nombre_recurso in RECURSOS:
@@ -98,8 +98,67 @@ def leer_recursos():
     # Se devuelve la bolsa llena. El return va fuera del for para que pregunte los 4 recursos.
     return recursos
 
+# Se usa función para calcular cuánto se necesita de cada recurso. Recibe los días de viaje
+# y los tripulantes y devuelve la lista requeridos en el orden de RECURSOS.
+def calcular_requeridos(dias_viaje, tripulantes):
+    # Se usa lista vacía (la bolsa) para guardar los recursos requeridos.
+    requeridos = []
+    # Se usan las fórmulas del avance 1 con constantes para no usar números mágicos.
+    # Se multiplica por TRAYECTOS_IDA_REGRESO porque se cuenta la ida y el regreso.
+    combustible_requerido = dias_viaje * COMBUSTIBLE_POR_DIA * TRAYECTOS_IDA_REGRESO + RESERVA_COMBUSTIBLE
+    oxigeno_requerido = dias_viaje * OXIGENO_POR_TRIPULANTE * TRAYECTOS_IDA_REGRESO * tripulantes + RESERVA_OXIGENO
+    energia_requerida = dias_viaje * ENERGIA_POR_DIA * TRAYECTOS_IDA_REGRESO + ENERGIA_PARA_EXPLORACION
+    provisiones_requeridas = dias_viaje * tripulantes * PROVISIONES_POR_TRIPULANTE * TRAYECTOS_IDA_REGRESO + RESERVA_PROVISIONES
+    # Se usa append para meter cada resultado en la bolsa en el orden de RECURSOS
+    # (combustible, oxígeno, energía, provisiones). Así requeridos[OXIGENO] es el oxígeno.
+    requeridos.append(combustible_requerido)
+    requeridos.append(oxigeno_requerido)
+    requeridos.append(energia_requerida)
+    requeridos.append(provisiones_requeridas)
+    # Se devuelve la bolsa llena. Es el único return y va al final.
+    return requeridos
 
-# Aquí se presionan los botones para probar. Después las va a llamar ejecutar_mision y se borran.
+# Se usa función para mostrar la ficha de la misión antes de despegar.
+# Recibe 6 datos (parámetros) y no devuelve nada, solo muestra.
+def mostrar_resumen(nombre_mision, nombre_destino, dias_viaje, tripulantes, disponibles, requeridos):
+    # Muestra el nombre de la misión. Ejemplo: Misión: Explorador I
+    print("Misión:", nombre_mision)
+    # Muestra a dónde va la nave. Ejemplo: Destino: Luna
+    print("Destino:", nombre_destino)
+    # Muestra cuántos días dura el viaje de ida. Ejemplo: Duración del viaje de ida: 3 días
+    print("Duración del viaje de ida:", dias_viaje, "días")
+    # Muestra cuántas personas van. Ejemplo: Tripulantes: 2
+    print("Tripulantes:", tripulantes)
+    # Se usa for con range para pasar por las posiciones 0, 1, 2, 3, una por recurso.
+    # range(len(RECURSOS)) cuenta cuántos recursos hay en la tupla RECURSOS (arriba en las constantes) y da 0, 1, 2, 3.
+    # i es el número de fila: 0 combustible, 1 oxígeno, 2 energía, 3 provisiones.
+    for i in range(len(RECURSOS)):
+        # El nombre lo busca en la tupla RECURSOS (constante de arriba) en la posición i y lo pone con mayúscula.
+        # La cantidad la busca en la lista disponibles (parámetro que llega de leer_recursos) en la misma posición i.
+        # Ejemplo con i = 0: Combustible: disponible 70
+        print(RECURSOS[i].capitalize() + ":", "disponible", disponibles[i], "| requerido", requeridos[i])
+
+    # Se calcula cuánto combustible sobra: lo que hay menos lo que se necesita.
+    margen = disponibles[COMBUSTIBLE] - requeridos[COMBUSTIBLE]
+    print("Margen adicional de combustible:", margen, "unidades")
+        
+     
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+# Aquí se presionan los botones para probar.
 mostrar_destinos()
 print(leer_recursos())
-   
+print(calcular_requeridos(3,2))
