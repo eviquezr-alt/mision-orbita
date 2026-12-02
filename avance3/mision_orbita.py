@@ -41,10 +41,22 @@ RECURSOS_VITALES = ("oxígeno", "energía", "provisiones")
 RESULTADOS = ("Regreso exitoso", "Regreso interrumpido", "Tripulación varada",
               "No autorizada", "No planificada")
  
+# Qué son: constantes de posición de cada resultado dentro de la tupla RESULTADOS.
+# Por qué: para escribir RESULTADOS[RES_EXITOSO] en vez de RESULTADOS[0] (sin números mágicos).
+RES_EXITOSO = 0
+RES_INTERRUMPIDO = 1
+RES_VARADA = 2
+RES_NO_AUTORIZADA = 3
+RES_NO_PLANIFICADA = 4
+ 
 # Qué es: constante de ajuste.
 # Por qué: el usuario cuenta las opciones desde 1 y Python cuenta las posiciones desde 0.
 # Se usa para no escribir un 1 suelto (número mágico). La usan explorar y ejecutar_mision.
 AJUSTE_POSICION = 1
+# Qué son: opciones del menú principal. Por qué: para no usar números sueltos al comparar la opción.
+OPCION_PLANIFICAR = 1
+OPCION_HISTORIAL = 2
+OPCION_SALIR = 3
  
 # Qué son: constantes de posición de las columnas de DESTINOS: (nombre, dias).
 # Por qué: para escribir destino[DES_DIAS] en vez de destino[1] (sin números mágicos).
@@ -362,11 +374,11 @@ def explorar(recursos):
             print("Opción no válida.")
     # Qué hace: devuelve la bitácora. Es el único return y va al final.
     return bitacora
-
-
-
+ 
+ 
+ 
 # Componente D: Regreso y supervivencia
-
+ 
 # Qué hace: revisa si los recursos alcanzan para un día más de viaje.
 # Parámetros: recursos (lo que queda en la nave) y consumo (de calcular_consumo_diario).
 # Devuelve: True si todos alcanzan, False si alguno no alcanza.
@@ -381,8 +393,8 @@ def recursos_alcanzan(recursos, consumo):
             alcanzan = False
     # Qué hace: devuelve la respuesta. Por qué fuera del for: primero se revisan los 4.
     return alcanzan
-
-
+ 
+ 
 # Qué hace: simula el viaje día por día, descontando el consumo de cada día.
 # Parámetros: recursos (lo que queda en la nave), dias (días del trayecto) y tripulantes.
 # Devuelve: la cantidad de días completados (int).
@@ -410,7 +422,7 @@ def simular_trayecto(recursos, dias, tripulantes):
             puede_continuar = False
     # Qué hace: devuelve los días completados. Es el único return y va al final.
     return dias_completados
-
+ 
 # Qué hace: revisa si alcanza el combustible para todo el viaje de regreso.
 # Parámetros: recursos (lo que queda en la nave) y dias_viaje (días del destino).
 # Devuelve: True si alcanza, False si no (la tripulación queda varada).
@@ -420,7 +432,7 @@ def puede_regresar(recursos, dias_viaje):
     # Qué hace: compara el combustible que hay con el que se necesita (días por consumo diario).
     # La comparación ya da True o False, por eso se devuelve directo.
     return recursos[COMBUSTIBLE] >= dias_viaje * COMBUSTIBLE_POR_DIA
-
+ 
 # Qué hace: calcula cuántos días completos alcanza cada recurso vital si la tripulación queda varada.
 # Parámetros: recursos (lo que queda en la nave) y tripulantes (lo escribió el usuario).
 # Devuelve: la lista dias_por_recurso en el orden de RECURSOS_VITALES (oxígeno, energía, provisiones).
@@ -434,21 +446,7 @@ def calcular_supervivencia(recursos, tripulantes):
     dias_por_recurso.append(recursos[PROVISIONES] // (tripulantes * PROVISIONES_POR_TRIPULANTE))   # posición 2: provisiones
     # Qué hace: devuelve la lista. Es el único return y va al final.
     return dias_por_recurso
-
-# Qué hace: calcula cuántos días completos alcanza cada recurso vital si la tripulación queda varada.
-# Parámetros: recursos (lo que queda en la nave) y tripulantes (lo escribió el usuario).
-# Devuelve: la lista dias_por_recurso en el orden de RECURSOS_VITALES (oxígeno, energía, provisiones).
-# De dónde viene: enunciado, página 13 (caso B del ejercicio 8 del avance 2). La llama regresar.
-def calcular_supervivencia(recursos, tripulantes):
-    # Qué es: lista vacía donde se guardan los días de cada recurso vital.
-    dias_por_recurso = []
-    # Qué es: división entera (//). Por qué: solo cuentan los días completos.
-    dias_por_recurso.append(recursos[OXIGENO] // (tripulantes * OXIGENO_POR_TRIPULANTE))           # posición 0: oxígeno
-    dias_por_recurso.append(recursos[ENERGIA] // ENERGIA_POR_DIA)                                  # posición 1: energía
-    dias_por_recurso.append(recursos[PROVISIONES] // (tripulantes * PROVISIONES_POR_TRIPULANTE))   # posición 2: provisiones
-    # Qué hace: devuelve la lista. Es el único return y va al final.
-    return dias_por_recurso
-
+ 
 # Qué hace: busca qué recursos vitales se acaban primero (los que tienen el mínimo de días).
 # Parámetros: dias_por_recurso (de calcular_supervivencia) y minimo (lo calcula regresar con min()).
 # Devuelve: una lista nueva con los nombres de los recursos limitantes, en el orden de RECURSOS_VITALES.
@@ -464,7 +462,7 @@ def obtener_limitantes(dias_por_recurso, minimo):
             limitantes.append(RECURSOS_VITALES[i])
     # Qué hace: devuelve la lista. Por qué fuera del for: primero se revisan todos los recursos.
     return limitantes
-
+ 
 # Qué hace: hace el regreso a la Tierra y decide cómo termina la misión.
 # Parámetros: recursos (lo que queda en la nave), dias_viaje (días del destino) y tripulantes.
 # Devuelve: el resultado de la misión como texto (de la tupla RESULTADOS).
@@ -506,27 +504,175 @@ def regresar(recursos, dias_viaje, tripulantes):
         resultado = RESULTADOS[RES_VARADA]
     # Qué hace: devuelve el resultado. Es el único return y va al final.
     return resultado
-
-
-# Qué son: constantes de posición de cada resultado dentro de la tupla RESULTADOS.
-# Por qué: para escribir RESULTADOS[RES_EXITOSO] en vez de RESULTADOS[0] (sin números mágicos).
-RES_EXITOSO = 0
-RES_INTERRUMPIDO = 1
-RES_VARADA = 2
-RES_NO_AUTORIZADA = 3
-RES_NO_PLANIFICADA = 4
-
+ 
+ 
 # Componente E: Reporte final ordenado
-
+ 
 # Qué hace: devuelve los puntos de una fila de la bitácora.
 # Parámetro: fila (una fila [numero, actividad, puntos] que le pasa sorted()).
-
+# Devuelve: los puntos (int).
+# Por qué existe: sorted() la usa como key para saber por cuál columna ordenar.
+# De dónde viene: enunciado, página 13.
 def obtener_puntos_actividad(fila):
     return fila[BIT_PUNTOS]
-
-
+ 
+ 
+# Qué hace: ordena la bitácora de mayor a menor puntaje.
+# Parámetro: bitacora (la devuelve explorar). Devuelve: una matriz nueva ordenada.
+# Por qué sorted(): crea una lista nueva y la bitácora original no cambia.
+# Por qué key sin paréntesis: se le pasa el nombre de la función y sorted() la llama con cada fila.
+# Si dos filas tienen los mismos puntos, sorted() las deja en el orden en que estaban.
+# De dónde viene: enunciado, página 13.
 def ordenar_bitacora(bitacora):
     return sorted(bitacora, key=obtener_puntos_actividad, reverse=True) 
-
-
-print(ordenar_bitacora([[1, "Analizar terreno", 10], [2, "Recolectar muestra", 20]]))
+ 
+# Qué hace: muestra el reporte final de la misión y la bitácora de mayor a menor puntaje.
+# Parámetros: mision (fila [numero, nombre, destino, resultado, puntos] que arma ejecutar_mision)
+# y bitacora (la devuelve explorar, o está vacía si no se exploró).
+# Devuelve: nada (solo muestra).
+# De dónde viene: enunciado, página 13.
+def mostrar_reporte(mision, bitacora):
+    print("=== REPORTE FINAL ===")
+    # Qué hace: saca cada dato de la fila mision con las constantes de columna MIS_.
+    print("Misión:", mision[MIS_NOMBRE])
+    print("Destino:", mision[MIS_DESTINO])
+    print("Resultado:", mision[MIS_RESULTADO])
+    print("Puntos científicos:", mision[MIS_PUNTOS])
+    print("Bitácora de exploración (de mayor a menor puntaje):")
+    # Qué hace: si la bitácora está vacía (lista vacía) no hubo exploración.
+    # Por qué se compara con []: así no se usa un 0 suelto (número mágico).
+    if bitacora == []:
+        print("Sin actividades registradas.")
+    else:
+        # Qué hace: recorre la bitácora ordenada que devuelve ordenar_bitacora.
+        for fila in ordenar_bitacora(bitacora):
+            # Qué hace: arma la línea #numero actividad - puntos puntos. str() convierte los números en texto.
+            print("#" + str(fila[BIT_NUMERO]) + " " + fila[BIT_ACTIVIDAD] + " - " + str(fila[BIT_PUNTOS]) + " puntos")
+ 
+# Qué hace: ejecuta una misión completa: planificación, autorización, viaje, exploración, regreso y reporte.
+# Parámetro: numero (el número de la misión, lo calcula main con el tamaño del historial + 1).
+# Devuelve: la fila mision [numero, nombre, destino, resultado, puntos].
+# De dónde viene: enunciado, páginas 9, 10 y 13 (ejercicio 5 del avance 2). La llama main.
+def ejecutar_mision(numero):
+    print("=== PLANIFICACIÓN ===")
+    nombre_mision = input("Nombre de la misión: ")
+    tripulantes = int(input("Cantidad de tripulantes: "))
+    mostrar_destinos()
+    opcion = int(input("Seleccione un destino: "))
+    # Por qué empiezan así: si la misión no se planifica, igual se arma el reporte con estos valores.
+    bitacora = []
+    nombre_destino = "Ninguno"
+    # Qué hace: revisa si la opción no existe (or = basta que se cumpla una de las dos).
+    if opcion < AJUSTE_POSICION or opcion > len(DESTINOS):
+        print("Opción de destino no válida. La misión no puede planificarse.")
+        resultado = RESULTADOS[RES_NO_PLANIFICADA]
+    else:
+        # Qué hace: saca la fila del destino. Se resta AJUSTE_POSICION porque Python cuenta desde 0.
+        destino = DESTINOS[opcion - AJUSTE_POSICION]
+        nombre_destino = destino[DES_NOMBRE]
+        dias_viaje = destino[DES_DIAS]
+        # Preparación: pide los recursos, calcula lo requerido y muestra el resumen.
+        recursos = leer_recursos()
+        requeridos = calcular_requeridos(dias_viaje, tripulantes)
+        mostrar_resumen(nombre_mision, nombre_destino, dias_viaje, tripulantes, recursos, requeridos)
+        # Autorización: autorizar_lanzamiento devuelve True o False.
+        if autorizar_lanzamiento(recursos, requeridos):
+            print("Lanzamiento autorizado.")
+            # Viaje de ida y llegada.
+            print("=== VIAJE DE IDA ===")
+            recursos = viajar_al_destino(recursos, dias_viaje, tripulantes)
+            print("La nave llegó a " + nombre_destino + " en", dias_viaje, "días.")
+            mostrar_recursos(recursos)
+            # Exploración.
+            print("=== EXPLORACIÓN ===")
+            bitacora = explorar(recursos)
+            mostrar_resumen_exploracion(bitacora, recursos)
+            # Evaluación del regreso: regresar devuelve el resultado como texto.
+            print("=== REGRESO ===")
+            resultado = regresar(recursos, dias_viaje, tripulantes)
+        else:
+            print("Lanzamiento no autorizado. La misión debe ser revisada.")
+            resultado = RESULTADOS[RES_NO_AUTORIZADA]
+    # Resultado final: la fila se arma igual sin importar por dónde terminó la misión.
+    # Los puntos son el total de la bitácora (0 si no hubo exploración).
+    mision = [numero, nombre_mision, nombre_destino, resultado, calcular_puntos(bitacora)]
+    mostrar_reporte(mision, bitacora)
+    # Qué hace: devuelve la fila. Es el único return y va al final.
+    return mision
+ 
+# Componente F: Menú principal e historial de misiones
+ 
+# Qué hace: muestra el menú principal del centro de control. No recibe nada ni devuelve nada.
+# De dónde viene: enunciado, página 13 (menú para grupos de 1 o 2 personas). La llama main.
+def mostrar_menu_principal():
+    print("===== MISIÓN ÓRBITA =====")
+    print("1. Planificar y ejecutar una misión")
+    print("2. Ver historial de misiones")
+    print("3. Salir")
+ 
+ 
+# Qué hace: devuelve los puntos de una fila del historial.
+# Por qué existe: sorted() la usa como key para ordenar el historial por puntos.
+# De dónde viene: enunciado, página 14.
+def obtener_puntos_mision(mision):
+    return mision[MIS_PUNTOS]
+ 
+ 
+# Qué hace: ordena el historial de mayor a menor puntaje. Devuelve una matriz nueva.
+# Por qué sorted(): el historial original no cambia. Si hay empate, queda primero el número menor.
+# De dónde viene: enunciado, página 14.
+def ordenar_historial(historial):
+    return sorted(historial, key=obtener_puntos_mision, reverse=True)
+ 
+ 
+# Qué hace: arma el texto de una misión para el historial.
+# Ejemplo: #1 Explorador I | Luna | Regreso exitoso | 20 puntos
+# Por qué str(): el número y los puntos son números y + solo pega textos.
+# De dónde viene: enunciado, página 14.
+def linea_mision(mision):
+    return ("#" + str(mision[MIS_NUMERO]) + " " + mision[MIS_NOMBRE] + " | " + mision[MIS_DESTINO]
+            + " | " + mision[MIS_RESULTADO] + " | " + str(mision[MIS_PUNTOS]) + " puntos")
+ 
+# Qué hace: muestra el historial de misiones de mayor a menor puntaje.
+# Parámetro: historial (lo crea main). Devuelve: nada (solo muestra).
+# De dónde viene: enunciado, página 14. La llama main con la opción 2.
+def mostrar_historial(historial):
+    print("=== HISTORIAL DE MISIONES ===")
+    # Qué hace: si el historial está vacío no se ha hecho ninguna misión.
+    if historial == []:
+        print("No hay misiones registradas.")
+    else:
+        # Qué hace: recorre el historial ordenado y muestra la línea de cada misión.
+        for mision in ordenar_historial(historial):
+            print(linea_mision(mision))
+ 
+ 
+# Qué hace: programa principal. Muestra el menú y lo repite hasta que el usuario elige salir.
+# No recibe nada ni devuelve nada.
+# Por qué crea aquí el historial: no se permiten variables globales, así que vive dentro de main.
+# De dónde viene: enunciado, página 14.
+def main():
+    # Qué es: matriz que crece. Cada misión ejecutada agrega una fila.
+    historial = []
+    # Qué es: variable de control. Mientras sea True el menú se repite.
+    seguir = True
+    while seguir:
+        mostrar_menu_principal()
+        opcion = int(input("Seleccione una opción: "))
+        if opcion == OPCION_PLANIFICAR:
+            # Qué hace: el número de la misión es la cantidad de misiones + 1.
+            mision = ejecutar_mision(len(historial) + AJUSTE_POSICION)
+            # Qué hace: guarda la fila que devuelve ejecutar_mision en el historial.
+            historial.append(mision)
+        elif opcion == OPCION_HISTORIAL:
+            mostrar_historial(historial)
+        elif opcion == OPCION_SALIR:
+            # Qué hace: cambia la variable de control y el ciclo termina por su condición.
+            seguir = False
+        else:
+            print("Opción no válida.")
+    print("Fin del sistema Misión Órbita.")
+ 
+ 
+# Botón de encendido: única llamada fuera de las funciones, como pide el enunciado (página 6).
+main()
