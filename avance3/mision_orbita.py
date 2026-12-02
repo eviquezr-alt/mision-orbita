@@ -17,7 +17,7 @@
 # Qué hace: guarda los 3 destinos y los días del viaje de ida a cada uno.
 # Por qué es tupla: los destinos no deben cambiar durante el programa.
 # De dónde viene: enunciado, página 7. La usan mostrar_destinos y ejecutar_mision.
-DESTINOS = (("Luna", 3), ("Marte", 5), ("Europa", 7))
+DESTINOS = (("Luna", 3), ("Marte", 5), ("Europa", 7))    
  
 # Qué es: matriz fija (tupla de tuplas). Cada fila es una actividad de exploración.
 # Cada actividad: (nombre, combustible, energía, provisiones, puntos)
